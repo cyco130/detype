@@ -37,7 +37,7 @@ export async function cli(...args: string[]): Promise<boolean> {
 	}
 
 	if (flags.some((flag) => flag === "-v" || flag === "--version")) {
-		// eslint-disable-next-line no-console
+		// oxlint-disable-next-line no-console
 		console.log(VERSION);
 		return true;
 	}

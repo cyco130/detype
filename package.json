@@ -1,22 +1,22 @@
 {
   "name": "detype-workspace-root",
   "private": "true",
-  "packageManager": "pnpm@12.21.0",
   "scripts": {
     "dev": "pnpm -r --parallel --filter \"./packages/*\" run dev",
     "build": "pnpm -r --filter \"./packages/*\" run build",
     "prepare": "husky",
     "precommit": "lint-staged",
-    "format": "prettier --write .",
+    "format": "oxfmt",
     "ci": "pnpm -r --stream run ci",
     "test": "pnpm run /^test:/",
     "test:packages": "pnpm -r --stream run test",
-    "test:format": "prettier --check ."
+    "test:format": "oxfmt --check"
   },
   "devDependencies": {
     "husky": "^9.1.7",
-    "lint-staged": "^17.6.1",
-    "prettier": "^3.10.1",
-    "typescript": "^6.0.3"
-  }
+    "lint-staged": "^17.7.1",
+    "oxfmt": "^0.84.0",
+    "typescript": "^7.1.2"
+  },
+  "packageManager": "pnpm@12.31.0"
 }
