@@ -20,9 +20,9 @@ These are deliberate. Don't change them without a reason.
 - **ESM only.** No CJS output, no `"type": "commonjs"`. tsdown is configured for `format: ["esm"]` and `platform: "node"`. v2 shipped dual ESM+CJS; v3 dropped CJS — that's a breaking change captured in the version, don't quietly reintroduce CJS.
 - **Strict TS** with `noUncheckedIndexedAccess` and `noImplicitOverride`. The package's [tsconfig.json](packages/detype/tsconfig.json) uses `module: "preserve"` with `customConditions: ["import"]` rather than `nodenext` — this is intentional and predates the nodenext convention; don't "fix" it without a reason.
 - **Relative imports use `.ts` extensions**, not `.js`. Lint enforces this; tsconfigs allow it via `allowImportingTsExtensions`. The point is that source runs natively under Node's TS support and Deno, no transpile step required.
-- **Tabs, 80 cols.** Markdown and `package.json` use 2-space indent (see [.prettierrc](.prettierrc)). Don't reformat with spaces.
+- **Tabs, 80 cols.** Markdown and `package.json` use 2-space indent (see [.oxfmtrc.json](.oxfmtrc.json)). Don't reformat with spaces.
 - **Node**: the published source in [packages/detype/src/](packages/detype/src/) targets the lowest `engines.node` major. The support range covers every active LTS and every Current release — there is often more than one of each (right now: 22, 24 and 26 are LTS; there is no Current release). Dev tooling, build configs, and scripts (e.g. `tsdown.config.ts`) can assume the latest minor of the most recent LTS — features that landed in recent LTS minors are fair game there; Current-only features aren't. Off-limits inside the package `src/`.
-- **ESLint config** comes from `@cyco130/eslint-config/node`. Lint rules live there, not in-repo.
+- **Oxlint config** comes from `@cyco130/oxlint-config/node`. Lint rules live there, not in-repo. Every rule is a warning; `--deny-warnings` is what makes them fail. The type-aware rules run on `oxlint-tsgolint`, which is a peer dependency of the config and not listed in `package.json`: pnpm installs it automatically.
 
 ## Library invariants
 
@@ -42,9 +42,9 @@ Run from the repo root unless noted.
 - `pnpm build` — build the package.
 - `pnpm test` — runs every script matching `test:*` (uses pnpm's `/^test:/` pattern syntax). Adding a new `test:foo` script auto-joins the suite — no test runner registry to update.
 - `pnpm run ci` — runs the e2e suite in [ci/](ci/) against the **built** CLI. Two gotchas: (a) the script does not auto-build, so a stale or missing `packages/detype/dist/` will silently invalidate the run — `pnpm build` first; (b) must be spelled `pnpm run ci`, not `pnpm ci` — pnpm treats bare `pnpm ci` as a built-in alias for `pnpm install --frozen-lockfile`, which shadows this script.
-- `pnpm format` — Prettier write across the repo.
+- `pnpm format` — Oxfmt write across the repo.
 
-Inside [packages/detype/](packages/detype/), `pnpm test` fans out to `test:typecheck` (`tsc --noEmit`), `test:lint` (eslint), `test:unit` (vitest run), and `test:package` (publint).
+Inside [packages/detype/](packages/detype/), `pnpm test` fans out to `test:typecheck` (`tsc --noEmit`), `test:lint` (oxlint), `test:unit` (vitest run), and `test:package` (publint).
 
 ## E2E suite (ci/)
 

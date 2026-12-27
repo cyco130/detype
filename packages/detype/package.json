@@ -3,18 +3,18 @@
   "version": "3.0.1",
   "description": "Removes TypeScript type annotations but keeps the formatting",
   "keywords": [
-    "typescript",
     "formatting",
-    "vue",
-    "sfc"
+    "sfc",
+    "typescript",
+    "vue"
   ],
-  "author": "Fatih Aygün <cyco130@gmail.com>",
-  "license": "MIT",
-  "repository": "github:cyco130/detype",
+  "homepage": "https://github.com/cyco130/detype#readme",
   "bugs": {
     "url": "https://github.com/cyco130/detype/issues"
   },
-  "homepage": "https://github.com/cyco130/detype#readme",
+  "license": "MIT",
+  "author": "Fatih Aygün <cyco130@gmail.com>",
+  "repository": "github:cyco130/detype",
   "bin": {
     "detype": "./detype.js"
   },
@@ -32,7 +32,7 @@
     "prepack": "pnpm build",
     "test": "pnpm run /^test:/",
     "test:typecheck": "tsc -p tsconfig.json --noEmit",
-    "test:lint": "eslint . --max-warnings 0",
+    "test:lint": "oxlint --deny-warnings",
     "test:unit": "vitest run",
     "test:package": "publint"
   },
@@ -46,15 +46,15 @@
     "prettier": "^3.10.1"
   },
   "devDependencies": {
-    "@cyco130/eslint-config": "^9.0.4",
+    "@cyco130/oxlint-config": "^0.1.0",
     "@types/babel__core": "^7.20.5",
     "@types/babel__traverse": "^7.28.0",
-    "@types/node": "^22.20.5",
-    "eslint": "^10.15.0",
+    "@types/node": "^22.20.8",
+    "oxlint": "^1.99.0",
     "publint": "^0.3.25",
-    "tsdown": "0.23.7",
-    "typescript": "^6.0.3",
-    "vitest": "^5.1.0"
+    "tsdown": "0.23.13",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
   },
   "engines": {
     "node": "22 || 24 || 26"
