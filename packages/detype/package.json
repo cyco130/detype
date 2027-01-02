@@ -37,20 +37,20 @@
     "test:package": "publint"
   },
   "dependencies": {
-    "@babel/core": "^7.29.13",
-    "@babel/preset-typescript": "^7.29.7",
-    "@babel/traverse": "^7.29.14",
-    "@vue/compiler-core": "^3.5.45",
-    "@vue/compiler-sfc": "^3.5.45",
+    "@babel/core": "^7.29.21",
+    "@babel/preset-typescript": "^7.29.17",
+    "@babel/traverse": "^7.29.20",
+    "@vue/compiler-core": "^3.5.49",
+    "@vue/compiler-sfc": "^3.5.49",
     "fast-glob": "^3.3.3",
-    "prettier": "^3.10.1"
+    "prettier": "^3.10.3"
   },
   "devDependencies": {
     "@cyco130/oxlint-config": "^0.1.0",
     "@types/babel__core": "^7.20.5",
     "@types/babel__traverse": "^7.28.0",
     "@types/node": "^22.20.8",
-    "oxlint": "^1.99.0",
+    "oxlint": "^1.100.0",
     "publint": "^0.3.25",
     "tsdown": "0.23.13",
     "typescript": "^7.1.2",
